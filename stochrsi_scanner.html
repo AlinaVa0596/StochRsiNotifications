@@ -1,0 +1,525 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+.root{padding:1rem 0;font-family:var(--font-sans)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+.hdr{display:flex;align-items:center;gap:12px;margin-bottom:1.25rem}
+.htitle{font-size:18px;font-weight:500;color:var(--color-text-primary)}
+.hsub{font-size:12px;color:var(--color-text-secondary);margin-top:2px}
+.blive{font-size:10px;font-weight:500;padding:3px 8px;border-radius:4px;background:#1a3a1a;color:#4ade80;border:0.5px solid #4ade80;animation:pulse 2s infinite;display:none}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
+
+.zone-banner{display:flex;gap:10px;margin-bottom:1.25rem}
+.zpill{flex:1;padding:10px 14px;border-radius:var(--border-radius-md);border:0.5px solid;text-align:center}
+.zbuy{background:rgba(74,222,128,.07);border-color:rgba(74,222,128,.35)}
+.zsell{background:rgba(248,113,113,.07);border-color:rgba(248,113,113,.35)}
+.zlbl{font-size:10px;letter-spacing:.5px;text-transform:uppercase;margin-bottom:3px}
+.zbuy .zlbl{color:#4ade80}.zsell .zlbl{color:#f87171}
+.zdesc{font-size:12px;color:var(--color-text-primary);font-weight:500}
+.zsub{font-size:11px;color:var(--color-text-secondary);margin-top:2px}
+
+.params-card{background:var(--color-background-secondary);border-radius:var(--border-radius-lg);padding:14px 16px;margin-bottom:1.25rem}
+.prow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px}
+.pi label{display:block;font-size:10px;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.4px;margin-bottom:4px}
+.pi input{width:100%;height:32px;font-size:13px}
+.trow{display:flex;align-items:center;gap:12px;padding-top:10px;border-top:0.5px solid var(--color-border-tertiary);flex-wrap:wrap}
+.trow label{font-size:11px;color:var(--color-text-secondary);white-space:nowrap}
+.trow input[type=range]{flex:1;min-width:80px}
+
+.srow{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.srow input[type=text]{flex:1;height:32px;font-size:13px}
+.slbl{font-size:10px;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.4px;white-space:nowrap}
+.sbtns{display:flex;gap:6px}
+.sbtn{font-size:11px;padding:4px 10px;border-radius:4px;border:0.5px solid var(--color-border-tertiary);background:none;color:var(--color-text-secondary);cursor:pointer}
+.sbtn:hover{background:var(--color-background-secondary)}
+
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:5px;margin-bottom:1.25rem;max-height:200px;overflow-y:auto;border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:10px}
+.tchip{display:flex;align-items:center;gap:5px;padding:4px 8px;background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:5px;cursor:pointer;transition:all .1s}
+.tchip:hover{border-color:var(--color-border-secondary)}
+.tchip.active{border-color:var(--color-border-primary);background:var(--color-background-primary)}
+.tchip input[type=checkbox]{width:12px;height:12px;accent-color:var(--color-text-primary);cursor:pointer;flex-shrink:0}
+.tchip span{font-size:11px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+.crow{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:10px;margin-bottom:1.25rem;align-items:end}
+.cg label{display:block;font-size:10px;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.4px;margin-bottom:4px}
+.cg select{width:100%;height:34px;font-size:13px}
+.scanbtn{height:34px;padding:0 18px;background:var(--color-text-primary);color:var(--color-background-primary);border:none;border-radius:var(--border-radius-md);font-size:13px;font-weight:500;cursor:pointer;white-space:nowrap}
+.scanbtn:hover{opacity:.8}.scanbtn:disabled{opacity:.4;cursor:not-allowed}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:1.25rem}
+.stat{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:10px 12px}
+.stlbl{font-size:10px;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.4px;margin-bottom:4px}
+.stval{font-size:20px;font-weight:500;color:var(--color-text-primary)}
+.stval.buy{color:#4ade80}.stval.sell{color:#f87171}
+
+.ahdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.atitle{font-size:15px;font-weight:500;color:var(--color-text-primary)}
+.clrbtn{font-size:11px;color:var(--color-text-secondary);background:none;border:0.5px solid var(--color-border-tertiary);padding:4px 10px;border-radius:4px;cursor:pointer}
+.clrbtn:hover{background:var(--color-background-secondary)}
+
+.alert-item{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;padding:10px 12px;border-radius:var(--border-radius-md);margin-bottom:5px;border:0.5px solid;cursor:pointer;transition:border-color .15s}
+.alert-item:hover{border-color:var(--color-border-primary)!important}
+.alert-item.selected{border-width:1.5px!important}
+
+.abuy{background:rgba(74,222,128,.05);border-color:rgba(74,222,128,.25)}
+.abuy.selected{border-color:rgba(74,222,128,.8)!important}
+.asell{background:rgba(248,113,113,.05);border-color:rgba(248,113,113,.25)}
+.asell.selected{border-color:rgba(248,113,113,.8)!important}
+
+.alert-item.dual-buy{background:rgba(74,222,128,.13);border:1.5px solid rgba(74,222,128,.7)}
+.alert-item.dual-sell{background:rgba(248,113,113,.13);border:1.5px solid rgba(248,113,113,.7)}
+.alert-item.dual-buy.selected{border-color:#4ade80!important}
+.alert-item.dual-sell.selected{border-color:#f87171!important}
+
+.dual-bar{width:3px;border-radius:2px;align-self:stretch;flex-shrink:0}
+.dual-bar-buy{background:#4ade80}
+.dual-bar-sell{background:#f87171}
+
+.asym{font-size:13px;font-weight:500;color:var(--color-text-primary)}
+.atf{font-size:10px;color:var(--color-text-secondary);background:var(--color-background-secondary);padding:2px 5px;border-radius:3px;margin-top:2px;width:fit-content}
+.asig{font-size:12px;font-weight:500}
+.sbuy{color:#4ade80}.ssell{color:#f87171}
+.atime{font-size:10px;color:var(--color-text-tertiary);white-space:nowrap}
+.tap-hint{font-size:11px;color:var(--color-text-tertiary);text-align:center;margin-bottom:8px;display:none}
+
+.dual-pill{display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:500;padding:2px 7px;border-radius:3px;margin-top:3px;letter-spacing:.3px}
+.dual-pill-buy{background:rgba(74,222,128,.25);color:#4ade80}
+.dual-pill-sell{background:rgba(248,113,113,.25);color:#f87171}
+
+.section-divider{display:flex;align-items:center;gap:8px;margin:8px 0 6px;font-size:10px;color:var(--color-text-tertiary);text-transform:uppercase;letter-spacing:.5px}
+.section-divider::before,.section-divider::after{content:'';flex:1;height:0.5px;background:var(--color-border-tertiary)}
+.section-divider.dual-sep::before,.section-divider.dual-sep::after{background:rgba(250,200,100,.3)}
+.section-divider.dual-sep{color:var(--color-text-secondary)}
+
+.levels-panel{border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1rem 1.25rem;margin-bottom:1.25rem;background:var(--color-background-primary)}
+.lp-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.lp-sym{font-size:15px;font-weight:500;color:var(--color-text-primary)}
+.lp-badges{display:flex;gap:6px;align-items:center}
+.lp-loading{text-align:center;padding:1.5rem;color:var(--color-text-secondary);font-size:13px}
+.levels-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.lcard{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:10px 14px}
+.lcard-lbl{font-size:10px;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.4px;margin-bottom:6px;display:flex;align-items:center;gap:6px}
+.lcard-val{font-size:22px;font-weight:500;color:var(--color-text-primary);font-family:var(--font-mono)}
+.lcard-sub{font-size:11px;color:var(--color-text-secondary);margin-top:2px}
+.lcard.sl .lcard-val{color:#f87171}
+.lcard.tp1 .lcard-val{color:#4ade80}
+.lcard.tp2 .lcard-val{color:#22d3ee}
+.rr-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.rr-card{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:8px 12px;text-align:center}
+.rr-lbl{font-size:10px;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.4px;margin-bottom:3px}
+.rr-val{font-size:14px;font-weight:500;color:var(--color-text-primary)}
+.ema-ok{font-size:11px;padding:2px 8px;border-radius:3px;font-weight:500}
+.ema-bull{background:#E1F5EE;color:#085041}
+.ema-bear{background:#FCEBEB;color:#791F1F}
+.ema-warn{background:#FAEEDA;color:#633806}
+.warn-box{background:rgba(234,197,112,.1);border:0.5px solid rgba(234,197,112,.4);border-radius:var(--border-radius-md);padding:8px 12px;font-size:12px;color:var(--color-text-warning);margin-top:8px}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex-shrink:0}
+.dot-bull{background:#4ade80}.dot-bear{background:#f87171}.dot-warn{background:#fbbf24}
+
+.progbar{height:3px;background:var(--color-background-secondary);border-radius:2px;margin-bottom:1.25rem;overflow:hidden;display:none}
+.progfill{height:100%;background:var(--color-text-primary);border-radius:2px;transition:width .2s;width:0}
+.status-bar{font-size:11px;color:var(--color-text-secondary);padding:8px 0;border-top:0.5px solid var(--color-border-tertiary);margin-top:1rem;display:flex;align-items:center;gap:8px}
+.spinner{width:12px;height:12px;border:1.5px solid var(--color-border-secondary);border-top-color:var(--color-text-primary);border-radius:50%;animation:spin .8s linear infinite;display:none}
+.spinner.active{display:inline-block}
+@keyframes spin{to{transform:rotate(360deg)}}
+.empty{text-align:center;padding:2rem;color:var(--color-text-tertiary);font-size:13px;line-height:1.8}
+.loading-tok{text-align:center;padding:1.5rem;color:var(--color-text-secondary);font-size:13px}
+@keyframes fadein{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:translateY(0)}}
+.fadein{animation:fadein .25s ease}
+</style>
+
+<h2 class="sr-only">StochRSI strong signal scanner with dual-timeframe highlighting and trade level calculator</h2>
+<div class="root">
+  <div class="hdr">
+    <div>
+      <div class="htitle">StochRSI Scanner + Trade Levels</div>
+      <div class="hsub">Bybit USDT perpetuals · tap any alert to calculate entry, SL and TP</div>
+    </div>
+    <span class="blive" id="liveTag">● LIVE</span>
+  </div>
+
+  <div class="zone-banner">
+    <div class="zpill zbuy">
+      <div class="zlbl">▲ Buy signal</div>
+      <div class="zdesc" id="buyDesc">%K crosses above %D · %K &lt; 20</div>
+      <div class="zsub">Oversold reversal only</div>
+    </div>
+    <div class="zpill zsell">
+      <div class="zlbl">▼ Sell signal</div>
+      <div class="zdesc" id="sellDesc">%K crosses below %D · %K &gt; 80</div>
+      <div class="zsub">Overbought reversal only</div>
+    </div>
+  </div>
+
+  <div class="params-card">
+    <div class="prow">
+      <div class="pi"><label>RSI length</label><input type="number" id="rsiLen" value="14" min="5" max="50"></div>
+      <div class="pi"><label>Stoch length</label><input type="number" id="stochLen" value="14" min="5" max="50"></div>
+      <div class="pi"><label>%K smooth</label><input type="number" id="kSmooth" value="3" min="1" max="10"></div>
+      <div class="pi"><label>%D smooth</label><input type="number" id="dSmooth" value="3" min="1" max="10"></div>
+    </div>
+    <div class="trow">
+      <label>Oversold &lt; <span id="loLbl">20</span></label>
+      <input type="range" id="loThr" min="10" max="35" step="1" value="20" oninput="updateThresh()">
+      <label style="margin-left:12px">Overbought &gt; <span id="hiLbl">80</span></label>
+      <input type="range" id="hiThr" min="65" max="90" step="1" value="80" oninput="updateThresh()">
+    </div>
+  </div>
+
+  <div class="srow">
+    <span class="slbl">Tokens (<span id="selCount">0</span>/<span id="totCount">0</span>)</span>
+    <input type="text" id="tokSearch" placeholder="Filter tokens…" oninput="filterToks()">
+    <div class="sbtns">
+      <button class="sbtn" onclick="selAll()">All</button>
+      <button class="sbtn" onclick="selNone()">None</button>
+      <button class="sbtn" onclick="selTop50()">Top 50</button>
+    </div>
+  </div>
+  <div class="tgrid" id="tokGrid"><div class="loading-tok">Loading pairs from Bybit…</div></div>
+
+  <div class="progbar" id="progBar"><div class="progfill" id="progFill"></div></div>
+
+  <div class="crow">
+    <div class="cg"><label>Timeframe 1</label>
+      <select id="tf1"><option value="15" selected>15 min</option><option value="60">1 hour</option><option value="240">4 hour</option><option value="D">1 day</option></select>
+    </div>
+    <div class="cg"><label>Timeframe 2</label>
+      <select id="tf2"><option value="15">15 min</option><option value="60" selected>1 hour</option><option value="240">4 hour</option><option value="D">1 day</option></select>
+    </div>
+    <div class="cg"><label>Auto-refresh</label>
+      <select id="refRate"><option value="0">Manual only</option><option value="60">Every 1 min</option><option value="300" selected>Every 5 min</option><option value="900">Every 15 min</option></select>
+    </div>
+    <button class="scanbtn" id="scanBtn" onclick="startScan()" disabled>▶ Scan</button>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="stlbl">Scanned</div><div class="stval" id="stScanned">—</div></div>
+    <div class="stat"><div class="stlbl">Buy signals</div><div class="stval buy" id="stBuy">—</div></div>
+    <div class="stat"><div class="stlbl">Sell signals</div><div class="stval sell" id="stSell">—</div></div>
+    <div class="stat"><div class="stlbl">Dual TF</div><div class="stval" id="stDual">—</div></div>
+  </div>
+
+  <div id="levelsPanel" style="display:none"></div>
+
+  <div class="ahdr">
+    <span class="atitle">Alerts <span id="alertCount" style="font-size:12px;color:var(--color-text-secondary);font-weight:400"></span></span>
+    <button class="clrbtn" onclick="clearAlerts()">Clear all</button>
+  </div>
+  <div class="tap-hint" id="tapHint">Tap an alert to calculate entry, SL and TP</div>
+  <div id="alertsList"><div class="empty">Load tokens then run a scan.<br>Only oversold/overbought crossovers appear here.</div></div>
+
+  <div class="status-bar">
+    <div class="spinner" id="spinner"></div>
+    <span id="statusTxt">Loading token list from Bybit…</span>
+  </div>
+</div>
+
+<script>
+let allToks=[], selToks=new Set(), alerts=[], autoTimer=null, selectedAlert=null;
+
+function setStatus(m,loading=false){
+  document.getElementById('statusTxt').textContent=m;
+  document.getElementById('spinner').classList.toggle('active',loading);
+}
+function updateThresh(){
+  const lo=document.getElementById('loThr').value,hi=document.getElementById('hiThr').value;
+  document.getElementById('loLbl').textContent=lo;
+  document.getElementById('hiLbl').textContent=hi;
+  document.getElementById('buyDesc').textContent=`%K crosses above %D · %K < ${lo}`;
+  document.getElementById('sellDesc').textContent=`%K crosses below %D · %K > ${hi}`;
+}
+function fmt(n){
+  if(n===null||n===undefined||isNaN(n)) return '—';
+  if(n>=1000) return n.toFixed(2);
+  if(n>=1) return n.toFixed(4);
+  return n.toPrecision(4);
+}
+function pct(a,b){return (((b-a)/Math.abs(a))*100).toFixed(2)+'%';}
+
+async function loadToks(){
+  try{
+    const r=await fetch('https://api.bybit.com/v5/market/instruments-info?category=linear&limit=1000');
+    const j=await r.json();
+    if(j.retCode!==0) throw new Error(j.retMsg);
+    const usdt=j.result.list.filter(i=>i.symbol.endsWith('USDT')&&i.status==='Trading').map(i=>i.symbol).sort();
+    allToks=usdt; selToks=new Set(usdt.slice(0,50));
+    document.getElementById('totCount').textContent=usdt.length;
+    document.getElementById('selCount').textContent=selToks.size;
+    renderTokGrid(usdt);
+    document.getElementById('scanBtn').disabled=false;
+    setStatus(`${usdt.length} USDT perpetual pairs loaded`);
+  }catch(e){
+    setStatus('Failed to load tokens: '+e.message);
+    document.getElementById('tokGrid').innerHTML='<div class="loading-tok">Failed to load.</div>';
+  }
+}
+function renderTokGrid(list){
+  const g=document.getElementById('tokGrid');
+  if(!list.length){g.innerHTML='<div class="loading-tok">No tokens match.</div>';return;}
+  g.innerHTML=list.map(t=>`<label class="tchip ${selToks.has(t)?'active':''}"><input type="checkbox" ${selToks.has(t)?'checked':''} onchange="toggleTok('${t}',this)"><span>${t.replace('USDT','')}</span></label>`).join('');
+}
+function filterToks(){const q=document.getElementById('tokSearch').value.toUpperCase().trim();renderTokGrid(q?allToks.filter(t=>t.includes(q)):allToks);}
+function toggleTok(t,el){el.checked?selToks.add(t):selToks.delete(t);el.closest('.tchip').classList.toggle('active',el.checked);document.getElementById('selCount').textContent=selToks.size;}
+function selAll(){const q=document.getElementById('tokSearch').value.toUpperCase().trim();(q?allToks.filter(t=>t.includes(q)):allToks).forEach(t=>selToks.add(t));filterToks();document.getElementById('selCount').textContent=selToks.size;}
+function selNone(){const q=document.getElementById('tokSearch').value.toUpperCase().trim();(q?allToks.filter(t=>t.includes(q)):allToks).forEach(t=>selToks.delete(t));filterToks();document.getElementById('selCount').textContent=selToks.size;}
+function selTop50(){selToks=new Set(allToks.slice(0,50));filterToks();document.getElementById('selCount').textContent=selToks.size;}
+
+async function fetchKlines(sym,interval,limit=300){
+  const r=await fetch(`https://api.bybit.com/v5/market/kline?category=linear&symbol=${sym}&interval=${interval}&limit=${limit}`);
+  const j=await r.json();
+  if(j.retCode!==0) throw new Error(j.retMsg);
+  return j.result.list.reverse().map(k=>({o:parseFloat(k[1]),h:parseFloat(k[2]),l:parseFloat(k[3]),c:parseFloat(k[4])}));
+}
+function calcRSI(closes,p){
+  let g=0,l=0;
+  for(let i=1;i<=p;i++){const d=closes[i]-closes[i-1];d>0?g+=d:l-=d;}
+  let ag=g/p,al=l/p;
+  const out=new Array(p).fill(null);
+  out.push(al===0?100:100-(100/(1+ag/al)));
+  for(let i=p+1;i<closes.length;i++){const d=closes[i]-closes[i-1],gv=d>0?d:0,lv=d<0?-d:0;ag=(ag*(p-1)+gv)/p;al=(al*(p-1)+lv)/p;out.push(al===0?100:100-(100/(1+ag/al)));}
+  return out;
+}
+function sma(arr,p){return arr.map((_,i)=>{if(i<p-1)return null;const sl=arr.slice(i-p+1,i+1).filter(v=>v!==null);return sl.length===p?sl.reduce((a,b)=>a+b,0)/p:null;});}
+function calcStochRSI(closes,rL,sL,kS,dS){
+  const rv=calcRSI(closes,rL);
+  const raw=rv.map((_,i)=>{if(i<sL-1)return null;const w=rv.slice(i-sL+1,i+1).filter(v=>v!==null);if(w.length<sL)return null;const lo=Math.min(...w),hi=Math.max(...w);return hi===lo?0:((rv[i]-lo)/(hi-lo))*100;});
+  return{k:sma(raw,kS),d:sma(sma(raw,kS),dS)};
+}
+function calcATR(candles,p){
+  const tr=[];
+  for(let i=1;i<candles.length;i++){const c=candles[i],pc=candles[i-1].c;tr.push(Math.max(c.h-c.l,Math.abs(c.h-pc),Math.abs(c.l-pc)));}
+  if(tr.length<p) return null;
+  let atr=tr.slice(0,p).reduce((a,b)=>a+b,0)/p;
+  for(let i=p;i<tr.length;i++) atr=(atr*(p-1)+tr[i])/p;
+  return atr;
+}
+function calcEMA(closes,p){
+  const k=2/(p+1);let ema=closes.slice(0,p).reduce((a,b)=>a+b,0)/p;
+  for(let i=p;i<closes.length;i++) ema=closes[i]*k+ema*(1-k);
+  return ema;
+}
+function detectSig(k,d,lo,hi){
+  const n=k.length,p1=n-2,cur=n-1;
+  if([k[p1],k[cur],d[p1],d[cur]].some(v=>v===null)) return null;
+  const ck=parseFloat(k[cur].toFixed(2)),cd=parseFloat(d[cur].toFixed(2));
+  if(k[p1]<=d[p1]&&ck>cd&&ck<lo) return{type:'BUY',k:ck,d:cd};
+  if(k[p1]>=d[p1]&&ck<cd&&ck>hi) return{type:'SELL',k:ck,d:cd};
+  return null;
+}
+function tfLabel(tf){return tf==='D'?'1D':tf==60?'1H':tf==240?'4H':tf+'M';}
+
+function renderAlerts(){
+  const list=document.getElementById('alertsList');
+  const hint=document.getElementById('tapHint');
+  document.getElementById('alertCount').textContent=alerts.length?`(${alerts.length})`:'';
+  if(!alerts.length){
+    list.innerHTML='<div class="empty">No oversold/overbought crossovers detected.<br>Try selecting more tokens or adjusting thresholds.</div>';
+    hint.style.display='none'; return;
+  }
+  hint.style.display='block';
+
+  const duals=alerts.filter(a=>a.dual);
+  const singles=alerts.filter(a=>!a.dual);
+
+  let html='';
+
+  if(duals.length){
+    html+=`<div class="section-divider dual-sep"><i class="ti ti-bolt" style="font-size:13px" aria-hidden="true"></i> Dual TF confirmed (${duals.length})</div>`;
+    html+=duals.map((a,i)=>renderAlertItem(a, alerts.indexOf(a))).join('');
+  }
+  if(singles.length){
+    html+=`<div class="section-divider" style="margin-top:${duals.length?'12px':'0'}">Single TF (${singles.length})</div>`;
+    html+=singles.map((a,i)=>renderAlertItem(a, alerts.indexOf(a))).join('');
+  }
+
+  list.innerHTML=html;
+}
+
+function renderAlertItem(a, i){
+  const isBuy=a.signal.type==='BUY';
+  const typeClass=isBuy?'abuy':'asell';
+  const dualClass=a.dual?(isBuy?'dual-buy':'dual-sell'):'';
+  const sigColor=isBuy?'#4ade80':'#f87171';
+  const isSelected=selectedAlert===i;
+
+  return `<div class="alert-item ${typeClass} ${dualClass} ${isSelected?'selected':''}" onclick="selectAlert(${i})">
+    ${a.dual?`<div class="dual-bar ${isBuy?'dual-bar-buy':'dual-bar-sell'}"></div>`:'<div style="width:3px"></div>'}
+    <div>
+      <div style="display:flex;align-items:center;gap:7px">
+        <span class="asym">${a.symbol.replace('USDT','')}/USDT</span>
+        ${a.dual?`<span class="dual-pill ${isBuy?'dual-pill-buy':'dual-pill-sell'}"><i class="ti ti-bolt" style="font-size:11px" aria-hidden="true"></i> Dual TF</span>`:''}
+      </div>
+      <div style="display:flex;align-items:center;gap:6px;margin-top:3px">
+        <div class="atf">${tfLabel(a.tf)}</div>
+        <span class="asig ${isBuy?'sbuy':'ssell'}">${isBuy?'▲ BUY':'▼ SELL'}</span>
+        <span style="font-size:11px;color:var(--color-text-secondary)">%K ${a.signal.k} · %D ${a.signal.d}</span>
+      </div>
+    </div>
+    <div class="atime">${a.time}</div>
+  </div>`;
+}
+
+function selectAlert(i){
+  selectedAlert=i; renderAlerts(); calcLevels(alerts[i]);
+  document.getElementById('levelsPanel').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+async function calcLevels(alert){
+  const panel=document.getElementById('levelsPanel');
+  panel.style.display='block';
+  panel.innerHTML=`<div class="levels-panel"><div class="lp-loading">Calculating levels for ${alert.symbol.replace('USDT','')}/USDT…</div></div>`;
+  try{
+    const rL=parseInt(document.getElementById('rsiLen').value)||14;
+    const [candles1h,candlesTF]=await Promise.all([
+      fetchKlines(alert.symbol,'60',300),
+      alert.tf==='60'?Promise.resolve(null):fetchKlines(alert.symbol,alert.tf,200)
+    ]);
+    const tfCandles=alert.tf==='60'?candles1h:candlesTF;
+    const closes1h=candles1h.map(c=>c.c);
+    const ema200=calcEMA(closes1h,200);
+    const lastClose=closes1h[closes1h.length-1];
+    const emaDiff=Math.abs(lastClose-ema200)/ema200*100;
+    let emaTrend,emaStatus,emaClass,dotCls;
+    if(emaDiff<1){emaTrend='Ambiguous';emaStatus=`Price within 1% of EMA 200 (${fmt(ema200)}) — reduce size`;emaClass='ema-warn';dotCls='dot-warn';}
+    else if(lastClose>ema200){emaTrend='Bullish';emaStatus=`Above EMA 200 (${fmt(ema200)})`;emaClass='ema-bull';dotCls='dot-bull';}
+    else{emaTrend='Bearish';emaStatus=`Below EMA 200 (${fmt(ema200)})`;emaClass='ema-bear';dotCls='dot-bear';}
+
+    const trueDir=alert.signal.type;
+    const trendAligned=(trueDir==='BUY'&&lastClose>ema200)||(trueDir==='SELL'&&lastClose<ema200);
+    const tfCloses=tfCandles.map(c=>c.c);
+    const entry=tfCloses[tfCloses.length-1];
+    const atr=calcATR(tfCandles,14);
+    const win=tfCandles.slice(-10);
+    const swingLow=Math.min(...win.map(c=>c.l));
+    const swingHigh=Math.max(...win.map(c=>c.h));
+    let sl,tp1,tp2,slDist;
+    if(trueDir==='BUY'){sl=swingLow-0.5*atr;slDist=Math.abs(entry-sl);tp1=entry+2*slDist;tp2=entry+3*slDist;}
+    else{sl=swingHigh+0.5*atr;slDist=Math.abs(entry-sl);tp1=entry-2*slDist;tp2=entry-3*slDist;}
+    const slRatio=slDist/atr;
+    const tooRisky=slRatio>2.5;
+
+    panel.innerHTML=`<div class="levels-panel fadein">
+      <div class="lp-hdr">
+        <span class="lp-sym">${alert.symbol.replace('USDT','')}/USDT <span style="font-size:12px;color:var(--color-text-secondary);font-weight:400">${tfLabel(alert.tf)}</span></span>
+        <div class="lp-badges">
+          ${alert.dual?`<span style="font-size:11px;padding:2px 8px;border-radius:3px;font-weight:500;background:${trueDir==='BUY'?'rgba(74,222,128,.2)':'rgba(248,113,113,.2)'};color:${trueDir==='BUY'?'#4ade80':'#f87171'}"><i class="ti ti-bolt" style="font-size:12px" aria-hidden="true"></i> Dual TF</span>`:''}
+          <span style="font-size:11px;padding:2px 8px;border-radius:3px;font-weight:500;background:${trueDir==='BUY'?'rgba(74,222,128,.15)':'rgba(248,113,113,.15)'};color:${trueDir==='BUY'?'#4ade80':'#f87171'}">${trueDir==='BUY'?'▲ BUY':'▼ SELL'}</span>
+          <span class="ema-ok ${emaClass}"><span class="dot ${dotCls}" style="margin-right:4px"></span>${emaTrend}</span>
+        </div>
+      </div>
+      ${!trendAligned?`<div class="warn-box"><i class="ti ti-alert-triangle" style="font-size:14px;vertical-align:-2px;margin-right:6px" aria-hidden="true"></i>Trend not aligned: ${trueDir==='BUY'?'buy signal but price is below EMA 200':'sell signal but price is above EMA 200'}. Consider skipping or reducing size.</div>`:''}
+      ${tooRisky?`<div class="warn-box" style="margin-top:6px"><i class="ti ti-alert-triangle" style="font-size:14px;vertical-align:-2px;margin-right:6px" aria-hidden="true"></i>SL is ${slRatio.toFixed(1)}× ATR from entry (max 2.5×) — low-confidence setup.</div>`:''}
+      ${emaDiff<1?`<div class="warn-box" style="margin-top:6px"><i class="ti ti-alert-triangle" style="font-size:14px;vertical-align:-2px;margin-right:6px" aria-hidden="true"></i>${emaStatus}</div>`:''}
+      <div class="levels-grid" style="margin-top:12px">
+        <div class="lcard">
+          <div class="lcard-lbl"><i class="ti ti-arrow-right" style="font-size:14px" aria-hidden="true"></i> Entry price</div>
+          <div class="lcard-val">${fmt(entry)}</div>
+          <div class="lcard-sub">Open of next candle after crossover close</div>
+        </div>
+        <div class="lcard sl">
+          <div class="lcard-lbl"><i class="ti ti-shield" style="font-size:14px" aria-hidden="true"></i> Stop-loss</div>
+          <div class="lcard-val">${fmt(sl)}</div>
+          <div class="lcard-sub">${trueDir==='BUY'?'Swing low':'Swing high'} (10 bars) ± 0.5× ATR · ${pct(entry,sl)} from entry</div>
+        </div>
+        <div class="lcard tp1">
+          <div class="lcard-lbl"><i class="ti ti-target" style="font-size:14px" aria-hidden="true"></i> TP1 — close 50%</div>
+          <div class="lcard-val">${fmt(tp1)}</div>
+          <div class="lcard-sub">2× risk · move SL to breakeven at TP1 · ${pct(entry,tp1)} from entry</div>
+        </div>
+        <div class="lcard tp2">
+          <div class="lcard-lbl"><i class="ti ti-target" style="font-size:14px" aria-hidden="true"></i> TP2 — close 50%</div>
+          <div class="lcard-val">${fmt(tp2)}</div>
+          <div class="lcard-sub">3× risk · let remaining run · ${pct(entry,tp2)} from entry</div>
+        </div>
+      </div>
+      <div class="rr-row">
+        <div class="rr-card"><div class="rr-lbl">Risk (SL dist)</div><div class="rr-val">${fmt(slDist)}</div></div>
+        <div class="rr-card"><div class="rr-lbl">ATR (14)</div><div class="rr-val">${fmt(atr)}</div></div>
+        <div class="rr-card"><div class="rr-lbl">SL / ATR ratio</div><div class="rr-val" style="color:${tooRisky?'#f87171':'var(--color-text-primary)'}">${slRatio.toFixed(2)}×</div></div>
+      </div>
+    </div>`;
+  }catch(e){
+    panel.innerHTML=`<div class="levels-panel"><div class="lp-loading" style="color:var(--color-text-danger)">Failed: ${e.message}</div></div>`;
+  }
+}
+
+async function startScan(){
+  if(!allToks.length) return;
+  const btn=document.getElementById('scanBtn');
+  btn.disabled=true; selectedAlert=null;
+  document.getElementById('levelsPanel').style.display='none';
+  document.getElementById('liveTag').style.display='inline';
+  document.getElementById('progBar').style.display='block';
+
+  const lo=parseInt(document.getElementById('loThr').value);
+  const hi=parseInt(document.getElementById('hiThr').value);
+  const rL=parseInt(document.getElementById('rsiLen').value)||14;
+  const sL=parseInt(document.getElementById('stochLen').value)||14;
+  const kS=parseInt(document.getElementById('kSmooth').value)||3;
+  const dS=parseInt(document.getElementById('dSmooth').value)||3;
+  const tfs=[document.getElementById('tf1').value,document.getElementById('tf2').value];
+  const toks=[...selToks];
+  const total=toks.length*tfs.length;
+  let done=0;
+
+  setStatus(`Scanning ${toks.length} tokens…`,true);
+  const sigMap={};
+  for(let i=0;i<toks.length;i+=5){
+    const batch=toks.slice(i,i+5);
+    await Promise.all(batch.map(async sym=>{
+      sigMap[sym]={};
+      for(const tf of tfs){
+        try{
+          const candles=await fetchKlines(sym,tf,200);
+          const closes=candles.map(c=>c.c);
+          const{k,d}=calcStochRSI(closes,rL,sL,kS,dS);
+          sigMap[sym][tf]=detectSig(k,d,lo,hi);
+        }catch{sigMap[sym][tf]=null;}
+        done++;
+        document.getElementById('progFill').style.width=Math.round(done/total*100)+'%';
+        setStatus(`Scanning ${sym} ${tfLabel(tf)}… (${done}/${total})`,true);
+      }
+    }));
+    await new Promise(r=>setTimeout(r,50));
+  }
+
+  let buys=0,sells=0,duals=0,newAlerts=[];
+  for(const sym of toks){
+    for(const tf of tfs){
+      const sig=sigMap[sym]?.[tf];
+      if(!sig) continue;
+      const otherTf=tfs.find(t=>t!==tf);
+      const dual=!!(sigMap[sym]?.[otherTf]&&sigMap[sym][otherTf].type===sig.type);
+      if(sig.type==='BUY') buys++; else sells++;
+      if(dual) duals++;
+      newAlerts.push({symbol:sym,tf,signal:sig,dual,time:new Date().toLocaleTimeString()});
+    }
+  }
+  newAlerts.sort((a,b)=>b.dual-a.dual);
+  alerts=[...newAlerts,...alerts].slice(0,200);
+
+  document.getElementById('stScanned').textContent=toks.length;
+  document.getElementById('stBuy').textContent=buys;
+  document.getElementById('stSell').textContent=sells;
+  document.getElementById('stDual').textContent=duals;
+
+  renderAlerts();
+  btn.disabled=false;
+  document.getElementById('progBar').style.display='none';
+  setStatus(`Scan complete · ${toks.length} pairs · ${buys} buy, ${sells} sell · ${new Date().toLocaleTimeString()}`);
+
+  const rate=parseInt(document.getElementById('refRate').value);
+  if(autoTimer) clearTimeout(autoTimer);
+  if(rate>0) autoTimer=setTimeout(startScan,rate*1000);
+}
+
+function clearAlerts(){
+  alerts=[];selectedAlert=null;
+  document.getElementById('levelsPanel').style.display='none';
+  document.getElementById('alertCount').textContent='';
+  ['stScanned','stBuy','stSell','stDual'].forEach(id=>document.getElementById(id).textContent='—');
+  renderAlerts();
+}
+document.getElementById('refRate').addEventListener('change',()=>{if(autoTimer){clearTimeout(autoTimer);autoTimer=null;}});
+loadToks();
+</script>
